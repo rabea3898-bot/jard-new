@@ -150,7 +150,7 @@ footer b{display:block;font-size:14px;color:#1F3864;margin-bottom:2px}
   </div>
 </div>
 </div>
-<footer><b>إعداد وتصميم رابح هوساوي المدير التنفيذي ومراقب الأداء</b>مؤسسة قرمشيات أم يزن · رابط جرد النظام الجديد · الإصدار 3.0 · كاميرا مباشرة</footer>
+<footer><b>إعداد وتصميم رابح هوساوي المدير التنفيذي ومراقب الأداء</b>مؤسسة قرمشيات أم يزن · رابط جرد النظام الجديد · الإصدار 3.1 · كاميرا مباشرة</footer>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -289,19 +289,20 @@ function scanTick(){
   S.busyDec=true;S.n++;
   decodeFrame(v).then(function(r){S.busyDec=false;if(r&&r.text&&S.live)liveHit(r)},function(){S.busyDec=false});
 }
-// كل إطار: BarcodeDetector (لو موجود) بالتناوب مع ZXing — الشريط الأوسط سريع، وكل إطار رابع الصورة كاملة مع التدوير
+// كل إطار: BarcodeDetector (لو موجود) بالتناوب مع ZXing. لفّة ZXing من ٤ لقطات:
+// ١ الشريط الأوسط سريع · ٢ المربع الأوسط بدقة صفحة الإغلاق (1600، للكود الكثيف والمايل) · ٣ الشريط بدقة الكاميرا الكاملة (للباركود الصغير والبعيد) · ٤ الصورة كاملة مع التدوير (1600 ثم 1280)
 function decodeFrame(v){
   if(S.det&&S.n%2===0)return S.det.detect(v).then(function(r){if(r&&r.length){var b=r[0].boundingBox;return{text:r[0].rawValue,fmt:r[0].format,pt:b?{x:b.x+b.width/2,y:b.y+b.height/2}:null}}return null}).catch(function(){return null});
   if(typeof ZXingWASM==='undefined')return Promise.resolve(null);
-  var vw=v.videoWidth,vh=v.videoHeight,full=(S.n%4===0),sx,sy,sw,sh;
-  if(full){sx=0;sy=0;sw=vw;sh=vh}
-  else{sx=0;sw=vw;sh=Math.round(vh*0.4);sy=Math.round((vh-sh)/2)} // الشريط الأوسط (نفس المربع اللي على الشاشة)
-  var sc=Math.min(1,1280/Math.max(sw,sh));
+  var vw=v.videoWidth,vh=v.videoHeight,q=S.det?(S.n-1)/2:S.n-1,m=q%4,sx=0,sy=0,sw=vw,sh=vh,cap=q%8===7?1280:1600,opt=ZX_FULL;
+  if(m===0||m===2){sh=Math.round(vh*0.4);sy=Math.round((vh-sh)/2);cap=m===0?1280:1920;opt=ZX_FAST}
+  else if(m===1){sw=sh=Math.round(Math.min(vw,vh)*0.85);sx=Math.round((vw-sw)/2);sy=Math.round((vh-sh)/2)}
+  var sc=Math.min(1,cap/Math.max(sw,sh));
   var c=S.cv||(S.cv=document.createElement('canvas')),g=S.g||(S.g=c.getContext('2d',{willReadFrequently:true}));
   c.width=Math.round(sw*sc);c.height=Math.round(sh*sc);
   g.drawImage(v,sx,sy,sw,sh,0,0,c.width,c.height);
   var id=g.getImageData(0,0,c.width,c.height);
-  return ZXingWASM.readBarcodes(id,full?ZX_FULL:ZX_FAST).then(function(r){
+  return ZXingWASM.readBarcodes(id,opt).then(function(r){
     var x=r&&r[0];if(!x||!x.isValid)return null;
     var p=x.position,pt=null;if(p&&p.topLeft){pt={x:sx+((p.topLeft.x+p.bottomRight.x)/2)/sc,y:sy+((p.topLeft.y+p.bottomRight.y)/2)/sc}}
     return{text:x.text,fmt:x.format,pt:pt};
