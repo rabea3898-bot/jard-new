@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1E7B4F"><link rel="icon" href="icon-192.png">
+<title>جرد بالمسدس — قرمشيات أم يزن</title>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400..700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:'El Messiri',sans-serif;background:#fff7ea;color:#2b2b2b;font-size:19px;line-height:1.5}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:10px}
+header{background:#1E7B4F;color:#fff;display:flex;align-items:center;gap:14px;padding:10px 22px;flex-wrap:wrap}
+header img{width:58px;height:58px;border-radius:50%;background:#fff}header h1{font-size:25px}header .sp{flex:1}
+header button{background:#ffffff26;color:#fff;padding:7px 16px}
+.gold{background:#E8A92E;color:#1F3864;text-align:center;font-weight:700;padding:5px;font-size:16px}
+main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;padding:20px;max-width:1500px;margin:auto}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #eadcc4;border-radius:14px;padding:20px}
+.in{width:100%;border:3px solid #1E7B4F;border-radius:12px;padding:12px 16px;text-align:center;background:#fff}
+.in:focus{outline:5px solid #1E7B4F33}#sc{font-size:30px}#qt{font-size:56px;font-weight:700;max-width:320px}
+#sc::placeholder{color:#a99}.big{font-size:38px;font-weight:700;line-height:1.3;margin:4px 0}
+.mut{color:#75695c;font-size:16px}.hide{display:none!important}
+.aside{background:#FFF2CC;border-color:#E8A92E}.note{background:#e7f0fb;border-radius:10px;padding:8px 14px;margin:10px 0}
+.msg{min-height:34px;margin-top:12px;font-weight:700;text-align:center}.msg.e{color:#b3261e}.msg.g{color:#1E7B4F}
+.go{background:#1E7B4F;color:#fff;padding:12px 30px;font-weight:700}.gr{background:#eee5d6;padding:12px 24px}
+.row{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid #f1e6d6}.row .n{flex:1;min-width:0}
+.row b.q{font-size:24px;color:#1E7B4F;min-width:54px;text-align:center}.row button{padding:4px 11px;background:#f4ecdf}
+.sug div{padding:9px 14px;border-bottom:1px solid #eee;cursor:pointer}.sug div.on,.sug div:hover{background:#e3f5e9}
+h2{font-size:21px;color:#1F3864;margin-bottom:6px}.br{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.br button{padding:12px 20px;background:#f4ecdf}.br .on{background:#1E7B4F;color:#fff}
+</style></head><body>
+<header><img src="icon-192.png" alt="قرمشيات أم يزن"><div><h1>جرد بالمسدس</h1><small id="jard">...</small></div><span class="sp"></span><span id="who"></span><button id="bWho" onclick="login()">تغيير</button></header>
+<div class="gold">إعداد وتصميم رابح هوساوي المدير التنفيذي ومراقب الأداء</div>
+<main id="vL" class="hide" style="grid-template-columns:minmax(0,640px);justify-content:center"><div class="card"><h2>اسمك</h2><input id="nm" class="in" maxlength="60"><h2 style="margin-top:18px">الفرع</h2><div id="brs" class="br"></div><button class="go" onclick="enter()">ابدأ الجرد</button><div id="lm" class="msg e"></div></div></main>
+<main id="vM" class="hide">
+ <section>
+  <div class="card" id="cS"><h2>١. دق الباركود بالمسدس</h2><input id="sc" class="in" autocomplete="off" spellcheck="false" placeholder="دق بالمسدس هنا، أو اكتب اسم الصنف"><div id="sug" class="sug"></div></div>
+  <div class="card hide" id="cQ"><div class="mut" id="iC"></div><div class="big" id="iN"></div><div id="iW"></div>
+   <div id="qB"><h2 style="margin-top:12px">٢. اكتب الكمية واضغط Enter</h2><input id="qt" class="in" autocomplete="off" inputmode="decimal"><div id="aN" class="hide" style="margin-top:12px"><input id="an" class="in" style="font-size:20px;border-width:1px" maxlength="80" placeholder="اسم الصنف من العلبة (اختياري)"></div></div>
+   <div style="margin-top:14px;display:flex;gap:10px"><button class="go" id="bS" onclick="save()">حفظ (Enter)</button><button class="gr" onclick="reset()">إلغاء (Esc)</button></div></div>
+  <div id="msg" class="msg"></div>
+ </section>
+ <section>
+  <div class="card aside hide" id="cA" style="margin-bottom:20px"><h2>📌 على جنب (<span id="aC"></span>) — أصناف غير مضافة</h2><div id="aL"></div><div class="mut">لما ينضاف الصنف في ورقة «الأصناف»، اضغط «رحّل» وتنتقل كميته للجرد.</div></div>
+  <div class="card"><h2>آخر الإدخالات <span class="mut" id="pr"></span></h2><div id="ls"></div></div>
+ </section>
+</main>
+<script>
+var API='https://script.google.com/macros/s/AKfycbwSNzh4xWEA5ZllGSQSK_Mnr6evtWnPG6qXCi_TBeEjNeeqIhkDODSZ1bAHGszOJ2hR/exec';
+var $=function(i){return document.getElementById(i)},items=[],map={},may={},done={},aside=[],rows=[],cur=null,name='',branch='',pick='',ready=false;
+var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+var queue=[];try{queue=JSON.parse(LS.get('jp_q')||'[]')}catch(e){}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+function dig(s){return String(s==null?'':s).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632}).replace(/٫/g,'.')}
+function nc(c){return dig(c).replace(/\s/g,'').replace(/^0+(?=\d)/,'').toUpperCase()}
+function ar(s){return dig(s).toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim()}
+function api(fn,arg){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({sys:'new',fn:fn,arg:arg})}).then(function(r){return r.json()}).then(function(j){if(!j.ok){var e=new Error(j.error);e.srv=true;throw e}return j.data})}
+var ac;function beep(ok){try{ac=ac||new (window.AudioContext||webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=ok?1500:260;g.gain.value=.12;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+(ok?.08:.35))}catch(e){}}
+function msg(t,bad){$('msg').textContent=t||'';$('msg').className='msg '+(bad?'e':'g');if(bad)beep(false)}
+// ===== الأصناف والدخول
+function setInit(d){items=d.items||[];map={};may={};items.forEach(function(it,i){it.n=ar(it.name);it.codes.forEach(function(c){var k=nc(c);if(map[k]!=null&&map[k]!==i){may[k]=[map[k],i];delete map[k]}else if(may[k]){if(may[k].indexOf(i)<0)may[k].push(i)}else map[k]=i});(it.maybe||[]).forEach(function(c){var k=nc(c);(may[k]=may[k]||[]).push(i)})});
+  $('jard').textContent=d.jard;window.brs=d.branches||[];if(!ready){ready=true;name=LS.get('jp_name')||'';branch=LS.get('jp_branch')||'';if(name&&brs.indexOf(branch)>=0)main();else login()}else{drawBr();draw()}}
+function loadInit(){return api('getInit').then(function(d){LS.set('jp_init',JSON.stringify(d));if(cur&&cur.it){var id=cur.it.id;setInit(d);cur.it=items[map[nc(id)]]||cur.it}else setInit(d)})}
+function drawBr(){$('brs').innerHTML=brs.map(function(b,i){return'<button class="'+(b===pick?'on':'')+'" onclick="pick=brs['+i+'];drawBr()">'+esc(b)+'</button>'}).join('')}
+function login(){reset();$('vM').classList.add('hide');$('vL').classList.remove('hide');$('nm').value=name;pick=branch;drawBr();$('nm').focus()}
+function enter(){var n=$('nm').value.trim();if(n.length<2||!pick){$('lm').textContent=n.length<2?'اكتب اسمك':'اختر الفرع';return}name=n;branch=pick;LS.set('jp_name',n);LS.set('jp_branch',pick);main()}
+function main(){$('vL').classList.add('hide');$('vM').classList.remove('hide');$('who').textContent=name+' · '+branch;done={};aside=[];rows=[];reset();draw();state();
+  var b=branch;api('listEntries',{branch:b}).then(function(l){if(b!==branch)return;l.filter(function(e){return e.status==='✅'}).reverse().forEach(function(e){if(!rows.some(function(r){return r.id===e.id}))rows.push({id:e.id,name:e.item,code:e.code,qty:e.qty,t:e.id})});rows.sort(function(x,y){return y.t-x.t});draw()}).catch(function(){});pump()}
+function state(){var b=branch;return api('pcState',{branch:b}).then(function(d){if(b!==branch)return;done=d.done;aside=d.aside;$('jard').textContent=d.jard;draw()}).catch(function(){})}
+// ===== المسدس: يكتب بسرعة ثم Enter. نقرأ مكان الزر (e.code) عشان يشتغل حتى لو لوحة المفاتيح عربي
+function phys(e){var c=e.code||'',m;if(m=/^Key([A-Z])$/.exec(c))return m[1];if(m=/^(?:Digit|Numpad)(\d)$/.exec(c))return m[1];return c==='Minus'||c==='NumpadSubtract'?'-':''}
+function gun(el,onScan,onEnter){
+  var all='',b={s:'',t0:0,last:0,n:0,pre:''},tm;
+  function isGun(){return b.n>=5&&(b.last-b.t0)/(b.n-1)<50}
+  function fire(){clearTimeout(tm);var s=b.s,pre=b.pre;b={s:'',t0:0,last:0,n:0,pre:''};var tx=el.value.slice(pre.length);all='';onScan(s,tx,pre)}
+  el.addEventListener('keydown',function(e){
+    var now=performance.now();
+    if(e.key==='Enter'||(e.key==='Tab'&&b.n>=5)){e.preventDefault();clearTimeout(tm);if(isGun()&&now-b.last<200)fire();else{var a=all;all='';b.n=0;onEnter(a)}return}
+    if(e.ctrlKey||e.altKey||e.metaKey||!e.key||e.key.length!==1)return;
+    if(!el.value)all='';
+    if(now-b.last>90||!b.n){b={s:'',t0:now,last:now,n:0,pre:el.value}}
+    var p=phys(e);b.s+=p;all+=p;b.n++;b.last=now;clearTimeout(tm);
+    tm=setTimeout(function(){if(isGun())fire()},180); // مسدس ما يرسل Enter
+  });
+}
+function look(list){for(var i=0;i<list.length;i++){var k=nc(list[i]);if(k&&map[k]!=null)return{it:items[map[k]],code:list[i]}}for(i=0;i<list.length;i++){k=nc(list[i]);if(k&&may[k])return{may:may[k],code:list[i]}}return null}
+function clean(tx,ph){return /^[\x21-\x7e]+$/.test(dig(tx).trim())?dig(tx).trim():ph}
+gun($('sc'),function(ph,tx){found(look([tx,ph]),clean(tx,ph))},function(ph){
+  var v=$('sc').value.trim();if(!v)return;var r=look([v,ph]);if(r)return found(r);
+  if(/[\u0621-\u064a]/.test(v)||/\s/.test(v)){if(sg.length)open_({it:items[sg[si]],code:items[sg[si]].id});else msg('ما فيه صنف بهذا الاسم',true)}else found(null,clean(v,ph))});
+function found(r,code){$('sc').value='';sug();if(!r)return open_({code:code});if(r.it)return open_(r);open_({code:r.code,may:r.may})}
+gun($('qt'),function(ph,tx,pre){ // دق بالمسدس وهو في خانة الكمية
+  $('qt').value=pre;var r=look([tx,ph]);var same=cur&&(cur.it?(r&&r.it===cur.it):nc(cur.code)===nc(clean(tx,ph)));
+  if(same){$('qt').value=(Number(dig(pre))||1)+1;beep(true);msg('نفس الصنف: زادت الكمية ١')}else msg('⚠️ اكتب كمية «'+$('iN').textContent+'» أول، وبعدها دق الصنف الثاني',true)},function(){save()});
+$('an').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();save()}});
+// ===== بحث بالاسم
+var sg=[],si=0;function sug(){var q=ar($('sc').value);sg=[];si=0;if(/[\u0621-\u064a]/.test(q)&&q.length>1){var w=q.split(' ');for(var i=0;i<items.length&&sg.length<8;i++)if(w.every(function(x){return items[i].n.indexOf(x)>=0}))sg.push(i)}drawS()}
+function drawS(){$('sug').innerHTML=sg.map(function(i,k){return'<div class="'+(k===si?'on':'')+'" onclick="open_({it:items['+i+'],code:items['+i+'].id})"><b>'+esc(items[i].name)+'</b> <span class="mut">'+esc(items[i].id)+'</span></div>'}).join('')}
+$('sc').addEventListener('input',sug);$('sc').addEventListener('keydown',function(e){if(!sg.length)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();si=(si+(e.key==='ArrowDown'?1:sg.length-1))%sg.length;drawS()}});
+// ===== الصنف والكمية
+function open_(c){cur=c;msg('');$('sc').value='';sg=[];drawS();$('cS').classList.add('hide');$('cQ').classList.remove('hide');$('qt').value='';$('an').value='';
+  var as=!c.it&&!c.may;$('cQ').classList.toggle('aside',as);$('aN').classList.toggle('hide',!as);$('qB').classList.toggle('hide',!!c.may);$('bS').classList.toggle('hide',!!c.may);
+  if(c.may){$('iC').textContent='الباركود: '+c.code;$('iN').textContent='أي صنف هذا؟';$('iW').innerHTML='<div class="br">'+c.may.map(function(i){return'<button onclick="open_({it:items['+i+'],code:cur.code})">'+esc(items[i].name)+' <span class="mut">'+esc(items[i].id)+'</span></button>'}).join('')+'<button onclick="open_({code:cur.code})">ولا واحد: على جنب</button></div>';beep(true);return}
+  if(as){$('iC').textContent='الباركود: '+c.code;$('iN').textContent='📌 صنف غير مضاف';$('iW').innerHTML='<div>اكتب الكمية عادي، وينحفظ على جنب.</div>';beep(false)}
+  else{$('iC').textContent=c.it.id+' · '+c.it.cat;$('iN').textContent=c.it.name;var d=total(c.it.id);$('iW').innerHTML=d!=null?'<div class="note">مجرود قبل: <b>'+esc(d)+'</b>. الكمية الجديدة تنضاف عليه.</div>':'';beep(true)}
+  $('qt').focus()}
+function total(id){var d=done[id]?Number(done[id][1]):null;queue.forEach(function(q){if(q.id===id&&q.branch===branch)d=(d||0)+q.qty});return d==null?null:Math.round(d*1000)/1000}
+function reset(){cur=null;$('cQ').classList.add('hide');$('cS').classList.remove('hide');$('sc').value='';sg=[];drawS();$('sc').focus()}
+function save(){if(!cur||cur.may)return;var v=dig($('qt').value).trim();if(!v){$('qt').focus();return}
+  if(!/^\d+(\.\d+)?$/.test(v)){msg('الكمية لازم تكون رقم',true);$('qt').select();return}var q=Number(v);
+  if(q>999&&cur.big!==q){cur.big=q;msg('الكمية '+q+' كبيرة. لو صح اضغط Enter مرة ثانية',true);$('qt').focus();return}
+  var o={cid:Date.now().toString(36)+Math.random().toString(36).slice(2,8),id:cur.it?cur.it.id:'',name:cur.it?cur.it.name:$('an').value.trim(),code:cur.code,qty:q,branch:branch,by:name};
+  queue.push(o);keep();var t=o.name||o.code;reset();msg((o.id?'✅ ':'📌 على جنب: ')+t+' × '+q);draw();pump()}
+// ===== الحفظ في الخلفية: الموظف ما ينتظر، ولو انقطع النت تنحفظ في الجهاز وترسل لحالها
+function keep(){LS.set('jp_q',JSON.stringify(queue))}
+var busy=false;function pump(){if(busy)return;var o=queue.filter(function(x){return!x.err})[0];if(!o)return;busy=true;
+  var p=api(o.id?'pcAdd':'pcAside',{cid:o.cid,id:o.id,code:o.code,name:o.name,qty:o.qty,branch:o.branch,by:o.by});
+  p.then(function(r){queue=queue.filter(function(x){return x.cid!==o.cid});keep();busy=false;net(true);
+    if(o.branch===branch){if(o.id){done[o.id]=[r.id,r.qty,o.by];rows=rows.filter(function(x){return x.id!==r.id});rows.unshift({id:r.id,name:o.name,code:o.id,qty:r.qty,t:Date.now()})}else{aside=aside.filter(function(x){return x.id!==r.id});aside.push({id:r.id,code:o.code,name:o.name,qty:r.qty})}}
+    draw();pump()},function(e){busy=false;if(e.srv&&e.message!=='RETRY'){o.err=e.message;keep();beep(false);draw();pump()}else{if(!e.srv)net(false);setTimeout(pump,6000)}})}
+function net(ok){if(!ok)msg('⚠️ النت مقطوع. كمّل عادي، الإدخالات محفوظة في الجهاز وترسل لما يرجع',true);else if(/النت مقطوع/.test($('msg').textContent))msg('رجع النت ✅')}
+function retry(c){queue.forEach(function(q){if(q.cid===c)delete q.err});keep();draw();pump()}
+function drop(c){if(!confirm('حذف هذا الإدخال؟'))return;queue=queue.filter(function(q){return q.cid!==c});keep();draw();foc()}
+window.addEventListener('beforeunload',function(e){if(queue.length){e.preventDefault();e.returnValue=''}});
+// ===== القوائم
+function draw(){if(!$('ls'))return;var w=queue.filter(function(q){return q.branch===branch}).slice().reverse();
+  $('ls').innerHTML=w.map(function(q){return'<div class="row"><span class="n">'+(q.id?'':'📌 ')+esc(q.name||q.code)+'<br><span class="mut">'+(q.err?'❌ '+esc(q.err):'⏳ ينحفظ')+'</span></span><b class="q">+'+esc(q.qty)+'</b>'+(q.err?'<button onclick="retry(\''+q.cid+'\')">إعادة</button><button onclick="drop(\''+q.cid+'\')">حذف</button>':'')+'</div>'}).join('')+
+   rows.slice(0,40).map(function(r){return'<div class="row"><span class="n">'+esc(r.name)+'<br><span class="mut">'+esc(r.code)+'</span></span><b class="q">'+esc(r.qty)+'</b><button onclick="edit('+Number(r.id)+')">تعديل</button><button onclick="del('+Number(r.id)+')">حذف</button></div>'}).join('')||'<div class="mut">ما فيه إدخالات لين الحين.</div>';
+  $('pr').textContent='· انجرد '+Object.keys(done).filter(function(c){return map[nc(c)]!=null}).length+' من '+items.length+' صنف';
+  $('cA').classList.toggle('hide',!aside.length);$('aC').textContent=aside.length;
+  $('aL').innerHTML=aside.map(function(a){return'<div class="row"><span class="n">'+esc(a.name||'بدون اسم')+'<br><span class="mut">'+esc(a.code)+'</span></span><b class="q">'+esc(a.qty)+'</b><button onclick="move('+Number(a.id)+')">رحّل</button><button onclick="adel('+Number(a.id)+')">حذف</button></div>'}).join('')}
+function foc(){if($('vM').classList.contains('hide'))return;(cur?$('qt'):$('sc')).focus()}
+function act(p,ok){msg('لحظة...');p.then(function(r){msg(ok(r));return state()}).catch(function(e){msg(e.message==='Failed to fetch'?'النت مقطوع، جرّب مرة ثانية':e.message,true)});foc()}
+function edit(id){var r=rows.filter(function(x){return x.id===id})[0],v=prompt('الكمية الصحيحة لـ '+r.name,r.qty);if(v==null)return foc();v=dig(v).trim();if(!/^\d+(\.\d+)?$/.test(v))return msg('الكمية لازم تكون رقم',true);act(api('updateEntry',{id:id,qty:Number(v),by:name}),function(){r.qty=Number(v);draw();return'✅ تعدّلت: '+r.name+' = '+v})}
+function del(id){var r=rows.filter(function(x){return x.id===id})[0];if(!confirm('حذف «'+r.name+'» وكميته '+r.qty+'؟'))return foc();act(api('deleteEntry',{id:id,by:name}),function(){rows=rows.filter(function(x){return x.id!==id});draw();return'انحذف: '+r.name})}
+function move(id){act(api('pcMove',{id:id}).then(function(r){loadInit().catch(function(){});rows=rows.filter(function(x){return x.id!==r.id});rows.unshift({id:r.id,name:r.name,code:r.item,qty:r.qty,t:Date.now()});return r}),function(r){return'✅ ترحّل للجرد: '+r.name+' = '+r.qty})}
+function adel(id){if(!confirm('حذف هذا الصنف من «على جنب»؟'))return foc();act(api('pcAsideDel',{id:id,by:name}),function(){return'انحذف من «على جنب»'})}
+document.addEventListener('keydown',function(e){if($('vM').classList.contains('hide'))return;if(e.key==='Escape'){reset();msg('');return}
+  var a=document.activeElement;if((!a||a===document.body||a.tagName==='BUTTON')&&e.key.length===1&&!e.ctrlKey&&!(cur&&cur.may)){foc();if(document.activeElement)document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key:e.key,code:e.code}))}});
+document.addEventListener('click',function(e){if(!/^(INPUT|BUTTON)$/.test(e.target.tagName))foc()});window.addEventListener('focus',foc);
+setInterval(function(){if(!queue.length&&!cur&&!$('vM').classList.contains('hide'))state()},60000);setInterval(function(){if(!cur)loadInit().catch(function(){})},300000);
+var c0=null;try{c0=JSON.parse(LS.get('jp_init')||'null')}catch(e){}if(c0)setInit(c0);
+(function go(){loadInit().catch(function(){if(!ready)$('jard').textContent='ما قدرت أجيب الأصناف، أحاول مرة ثانية...';setTimeout(go,5000)})})();
+</script></body></html>
