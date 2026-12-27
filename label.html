@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1E7B4F"><link rel="icon" href="icon-192.png">
+<title>طباعة ملصق الباركود — قرمشيات أم يزن</title>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400..700&display=swap" rel="stylesheet">
+<style id="pg"></style>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:'El Messiri',sans-serif;background:#fff7ea;color:#2b2b2b;font-size:19px;line-height:1.5}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px}
+header{background:#1E7B4F;color:#fff;display:flex;align-items:center;gap:14px;padding:10px 22px}header img{width:58px;height:58px;border-radius:50%;background:#fff}header h1{font-size:25px;flex:1}
+header a{background:#ffffff26;color:#fff;padding:7px 16px;border-radius:10px;text-decoration:none}
+.gold{background:#E8A92E;color:#1F3864;text-align:center;font-weight:700;padding:5px;font-size:16px}
+main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;padding:20px;max-width:1400px;margin:auto}@media(max-width:900px){main{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #eadcc4;border-radius:14px;padding:20px;margin-bottom:20px}
+h2{font-size:21px;color:#1F3864;margin-bottom:6px}.mut{color:#75695c;font-size:16px}.hide{display:none!important}
+#sc{width:100%;border:3px solid #1E7B4F;border-radius:12px;padding:12px 16px;text-align:center;font-size:26px}#sc::placeholder{color:#a99}
+.sug div{padding:9px 14px;border-bottom:1px solid #eee;cursor:pointer}.sug div.on,.sug div:hover{background:#e3f5e9}
+.row{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid #f1e6d6}.row .n{flex:1;min-width:0}.row input{width:96px;text-align:center;font-size:24px;font-weight:700;border:2px solid #1E7B4F;border-radius:10px;padding:4px}.row button{padding:5px 12px;background:#f4ecdf}
+.bad{color:#b3261e;font-weight:700}.set{display:grid;gap:14px}.set label{display:grid;gap:4px;font-weight:700}.set select,.set .cu input{border:2px solid #cdbb9c;border-radius:10px;padding:9px 12px;background:#fff}.cu{display:flex;gap:10px;align-items:center}.cu input{width:100px;text-align:center}
+#pv{display:flex;justify-content:center;padding:18px 6px;background:#e9e2d5;border-radius:10px;margin:10px 0 0;overflow:hidden}
+#go{background:#1E7B4F;color:#fff;font-size:24px;font-weight:700;padding:14px;width:100%}#go:disabled{background:#b9b2a6;cursor:default}
+.msg{min-height:34px;font-weight:700;text-align:center;margin-top:8px}.msg.e{color:#b3261e}.msg.g{color:#1E7B4F}
+/* الملصق */
+.lb{background:#fff;color:#000;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;text-align:center}
+.lb div{white-space:nowrap;line-height:1.28}.lb svg{display:block}.lb .no{font-family:Consolas,'Courier New',monospace;direction:ltr;line-height:1.25}
+.lb.w{flex-direction:row;justify-content:space-around}.lb.w>span{display:flex;flex-direction:column;align-items:center}
+#out{display:none}
+@media print{body{background:#fff}header,.gold,main{display:none!important}#out{display:block}#out .lb{break-after:page;page-break-after:always;break-inside:avoid}#out .lb:last-child{break-after:auto;page-break-after:auto}}
+</style></head><body>
+<header><img src="icon-192.png" alt="قرمشيات أم يزن"><h1>طباعة ملصق الباركود</h1><a href="pc.html">الجرد بالمسدس</a></header>
+<div class="gold">إعداد وتصميم رابح هوساوي المدير التنفيذي ومراقب الأداء</div>
+<main><section>
+ <div class="card"><h2>١. دق الصنف بالمسدس، أو اكتب اسمه</h2><input id="sc" autocomplete="off" spellcheck="false" placeholder="دق بالمسدس هنا، أو اكتب اسم الصنف"><div id="sug" class="sug"></div><div id="msg" class="msg"></div></div>
+ <div class="card"><h2>٢. عدد الملصقات لكل صنف</h2><div id="ls"></div></div>
+</section><section>
+ <div class="card set"><h2>٣. إعدادات الملصق</h2>
+  <label>حجم الملصق<select id="sz"><option value="50.27x23.55">الافتراضي (مثل رواء)</option><option value="50x25">متوسط 50 × 25 مم</option><option value="100x50">كبير 100 × 50 مم</option><option value="60x12">إكسسوارات 60 × 12 مم</option><option value="c">مقاس مخصص</option></select></label>
+  <div class="cu hide" id="cu">العرض <input id="cw" inputmode="decimal"> الارتفاع <input id="ch" inputmode="decimal"> مم</div>
+  <label>السعر<select id="pr"><option value="r">قطاعي</option><option value="w">جملة</option></select></label>
+  <label>إظهار رقم الصنف<select id="no"><option value="1">نعم</option><option value="0">لا</option></select></label></div>
+ <div class="card"><h2>المعاينة</h2><div id="pv"></div></div>
+ <button id="go" onclick="go()" disabled>🖨️ طباعة</button>
+</section></main>
+<div id="out"></div>
+<script>
+var API='https://script.google.com/macros/s/AKfycbwSNzh4xWEA5ZllGSQSK_Mnr6evtWnPG6qXCi_TBeEjNeeqIhkDODSZ1bAHGszOJ2hR/exec',ORG='قرمشيات ام يزن للحوامض الحجازية';
+var $=function(i){return document.getElementById(i)},items=[],map={},may={},price=null,list=[],sg=[],si=0;
+var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+function dig(s){return String(s==null?'':s).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632}).replace(/٫/g,'.')}
+function nc(c){return dig(c).replace(/\s/g,'').replace(/^0+(?=\d)/,'').toUpperCase()}
+function ar(s){return dig(s).toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim()}
+function api(fn){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({sys:'new',fn:fn})}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error);return j.data})}
+function msg(t,bad){$('msg').textContent=t||'';$('msg').className='msg '+(bad?'e':'g')}
+function load(){msg('لحظة، أجيب الأصناف والأسعار...');return Promise.all([api('getInit'),api('pcPrices')]).then(function(a){items=a[0].items;price=a[1];map={};may={};
+  items.forEach(function(it,i){it.n=ar(it.name);it.codes.forEach(function(c){var k=nc(c);if(map[k]!=null&&map[k]!==i){may[k]=[map[k],i];delete map[k]}else if(may[k]){if(may[k].indexOf(i)<0)may[k].push(i)}else map[k]=i});(it.maybe||[]).forEach(function(c){var k=nc(c);(may[k]=may[k]||[]).push(i)})});
+  msg('');draw()}).catch(function(){msg('ما قدرت أجيب الأصناف. أحاول مرة ثانية...',true);setTimeout(load,5000)})}
+// ===== الإضافة: مسدس (حتى ولوحة المفاتيح عربي) أو بحث بالاسم
+var ph='';
+function phys(e){var c=e.code||'',m;if(m=/^Key([A-Z])$/.exec(c))return m[1];if(m=/^(?:Digit|Numpad)(\d)$/.exec(c))return m[1];return''}
+$('sc').addEventListener('keydown',function(e){
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(sg.length){e.preventDefault();si=(si+(e.key==='ArrowDown'?1:sg.length-1))%sg.length;drawS()}return}
+  if(e.key!=='Enter'){if(e.key&&e.key.length===1&&!e.ctrlKey){if(!this.value)ph='';ph+=phys(e)}return}
+  e.preventDefault();var v=this.value.trim(),p=ph;ph='';if(!v)return;if(!price)return msg('الأصناف لسه تتحمل، لحظة',true);
+  var k=[nc(v),nc(p)].filter(function(x){return x&&(map[x]!=null||may[x])})[0];
+  if(k&&map[k]!=null)return add(map[k]);if(k){sg=may[k];si=0;this.value='';drawS();return msg('هذا الباركود على أكثر من صنف، اختر الصحيح')}
+  if(sg.length)return add(sg[si]);this.value='';msg('الصنف «'+v+'» مو مضاف في ورقة «الأصناف»',true)});
+$('sc').addEventListener('input',function(){var q=ar(this.value);sg=[];si=0;if(/[\u0621-\u064a]/.test(q)&&q.length>1){var w=q.split(' ');for(var i=0;i<items.length&&sg.length<8;i++)if(w.every(function(x){return items[i].n.indexOf(x)>=0}))sg.push(i)}drawS()});
+function drawS(){$('sug').innerHTML=sg.map(function(i,k){return'<div class="'+(k===si?'on':'')+'" onclick="add('+i+')"><b>'+esc(items[i].name)+'</b> <span class="mut">'+esc(items[i].id)+'</span></div>'}).join('')}
+function add(i){var it=items[i],l=list.filter(function(x){return x.id===it.id})[0];if(l)l.q++;else list.unshift(l={id:it.id,name:it.name,q:1});$('sc').value='';ph='';sg=[];drawS();msg('✅ '+it.name+(l.q>1?' × '+l.q:''));draw();$('sc').focus()}
+// ===== الإعدادات
+function size(){var v=$('sz').value;if(v==='c')return[Number(dig($('cw').value)),Number(dig($('ch').value))];return v.split('x').map(Number)}
+function val(id){var p=price&&price[id];return p?p[$('pr').value==='w'?1:0]:0}
+['sz','cw','ch','pr','no'].forEach(function(i){var s=LS.get('lb_'+i);if(s)$(i).value=s;$(i).addEventListener(i[0]==='c'?'input':'change',function(){LS.set('lb_'+i,this.value);draw()})});
+// ===== Code128: حروف بـ B وآخر الأرقام بـ C (أقصر)
+var P='212222222122222221121223121322131222122213122312132212221213221312231212112232122132122231113222123122123221223211221132221231213212223112312131311222321122321221312212322112322211212123212321232121111323131123131321112313132113132311211313231113231311112133112331132131113123113321133121313121211331231131213113213311213131311123311321331121312113312311332111314111221411431111111224111422121124121421141122141221112214112412122114122411142112142211241211221114413111241112134111111242121142121241114212124112124211411212421112421211212141214121412121111143111341131141114113114311411113411311113141114131311141411131211412211214211232'.match(/.{6}/g);P[106]='2331112';
+function bars(t){var d=(/\d*$/.exec(t)[0].length>>1)*2;if(d<4)d=0;var b=t.slice(0,t.length-d),c=t.slice(t.length-d),v=[];
+  if(b||!c){v.push(104);b.split('').forEach(function(x){v.push(x.charCodeAt(0)-32)});if(c)v.push(99)}else v.push(105);(c.match(/../g)||[]).forEach(function(x){v.push(+x)});
+  var s=v[0];for(var i=1;i<v.length;i++)s+=i*v[i];v.push(s%103,106);return v.map(function(x){return P[x]}).join('')}
+// أعرض خط صحيح يناسب الملصق بنقاط الطابعة (203dpi = 0.125 مم)
+function code(t,maxW,h){var b=bars(t),n=0,i,x=0,r='';for(i=0;i<b.length;i++)n+=+b[i];var dot=Math.max(1,Math.min(5,Math.floor(maxW/((n+16)*0.125)))),m=dot*0.125;
+  var hd=Math.round(h/0.125);for(i=0;i<b.length;i++){if(i%2===0)r+='<rect x="'+x*dot+'" y="0" width="'+b[i]*dot+'" height="'+hd+'" fill="#000"/>';x+=+b[i]}
+  return'<svg xmlns="http://www.w3.org/2000/svg" width="'+(n*m)+'mm" height="'+hd*0.125+'mm" viewBox="0 0 '+n*dot+' '+hd+'">'+r+'</svg>'}
+var cx=document.createElement('canvas').getContext('2d');
+function line(t,mm,maxW){cx.font="700 100px 'El Messiri'";var w=cx.measureText(t).width/100;return'<div style="font-size:'+Math.min(mm,maxW/w).toFixed(2)+'mm">'+esc(t)+'</div>'}
+function label(l){var s=size(),W=s[0],H=s[1],p=val(l.id),no=$('no').value==='1',pt=p?(Math.round(p*100)/100).toFixed(2)+' ريال':'',st='width:'+W+'mm;height:'+(H-0.2).toFixed(2)+'mm;';
+  if(H<18){var h2=W/2-1,f=H*0.27;return'<div class="lb w" dir="rtl" style="'+st+'"><span>'+line(l.name,f,h2)+line(pt,f*1.1,h2)+'</span><span>'+code(l.id,h2,no?H*0.52:H*0.74)+(no?'<div class="no" style="font-size:'+(H*0.25).toFixed(2)+'mm">'+esc(l.id)+'</div>':'')+'</span></div>'}
+  var u=Math.min(H,W/2),m=W-3;return'<div class="lb" dir="rtl" style="'+st+'">'+line(ORG,u*.105,m)+line(l.name,u*.15,m)+line(pt,u*.155,m)+code(l.id,W,(H-u*(no?.78:.6)).toFixed(2))+(no?'<div class="no" style="font-size:'+(u*.15).toFixed(2)+'mm">'+esc(l.id)+'</div>':'')+'</div>'}
+// ===== العرض
+function ok(){var s=size();return s[0]>=25&&s[0]<=110&&s[1]>=10&&s[1]<=200}
+function bad(l){return!val(l.id)}
+function total(){return list.reduce(function(a,l){return a+l.q},0)}
+function draw(){$('cu').classList.toggle('hide',$('sz').value!=='c');
+  $('ls').innerHTML=list.map(function(l,i){return'<div class="row"><span class="n"><b>'+esc(l.name)+'</b><br><span class="mut">'+esc(l.id)+' · </span>'+(bad(l)?'<span class="bad">ما له سعر '+($('pr').value==='w'?'جملة':'قطاعي')+' في الشيت</span>':'<span class="mut">'+val(l.id)+' ريال</span>')+'</span><input value="'+l.q+'" inputmode="numeric" onfocus="this.select()" onchange="qty('+i+',this)" onkeydown="if(event.key===\'Enter\'){this.blur();$(\'sc\').focus()}"><button onclick="list.splice('+i+',1);draw()">حذف</button></div>'}).join('')||'<div class="mut">ما اخترت أصناف لين الحين.</div>';
+  var l=list[0]||{id:'M12117',name:'اسم الصنف'},s=size();
+  if(ok()){var h=list[0]?label(l):label(l).replace(/<div style="[^"]*"><\/div>/,''),z=Math.min(1.9,430/(s[0]*3.78));$('pv').innerHTML='<div style="width:'+s[0]*z+'mm;height:'+s[1]*z+'mm"><div style="transform:scale('+z+');transform-origin:top right;width:'+s[0]+'mm">'+h+'</div></div>'}else $('pv').innerHTML='<span class="bad">اكتب مقاس صحيح: العرض 25 إلى 110، والارتفاع 10 إلى 200 مم</span>';
+  var b=list.some(bad);$('go').disabled=!list.length||!ok()||b;$('go').textContent=b?'فيه صنف بدون سعر، احذفه أو غيّر السعر':'🖨️ طباعة'+(list.length?' ('+total()+' ملصق)':'')}
+function qty(i,el){var v=dig(el.value).trim();if(/^\d+$/.test(v)&&+v>0&&+v<=1000)list[i].q=+v;else msg('عدد الملصقات من 1 إلى 1000',true);draw()}
+function go(){var a=document.activeElement;if(a&&a.tagName==='INPUT')a.blur();if($('go').disabled)return;var t=total();if(t>200&&!confirm('بتطبع '+t+' ملصق. متأكد؟'))return;var s=size();
+  $('pg').textContent='@page{size:'+s[0]+'mm '+s[1]+'mm;margin:0}';$('out').innerHTML=list.map(function(l){var h=label(l),r='';for(var i=0;i<l.q;i++)r+=h;return r}).join('');
+  setTimeout(function(){window.print();$('sc').focus()},80)}
+draw();load();if(document.fonts){document.fonts.load("700 20px 'El Messiri'",'قر 5').then(draw,function(){})}$('sc').focus();
+</script></body></html>
