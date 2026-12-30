@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1e7b4f">
+<meta name="apple-mobile-web-app-title" content="أم يزن إنتاج">
+<title>إنتاج المعمل · أم يزن</title>
+<link rel="apple-touch-icon" href="../jard/icon-180.png">
+<link rel="icon" href="../jard/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#1e7b4f;--gd:#14573a;--gl:#e6f3ec;--o:#e8a92e;--ink:#22302a;--mut:#64736b;--ln:#d9e2dc;--bg:#f5f8f6;--red:#b83227}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{font:400 17px/1.55 'El Messiri',Tahoma,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:110px}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;min-height:44px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--o);outline-offset:1px}
+header{background:var(--g);color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center}
+header img{width:52px;height:52px;border-radius:50%;background:#fff}
+h1{font-size:22px;line-height:1.3}
+header p{font-size:14px;opacity:.92}
+header button{margin-inline-start:auto;color:#fff;border:1px solid #ffffff88;border-radius:10px;padding:0 12px;font-size:15px;white-space:nowrap}
+.by{background:var(--o);color:#3a2a05;text-align:center;font-size:13px;font-weight:600;padding:4px 8px}
+.test{background:#fff3cd;color:#6b4e00;text-align:center;padding:8px 12px;font-weight:600;font-size:15px}
+main{max-width:640px;margin:auto;padding:14px 14px 0}
+.pend{background:#fdecea;color:#7d1f17;border-radius:12px;padding:12px;margin-bottom:12px;font-weight:600}
+.pend button{display:block;width:100%;background:var(--red);color:#fff;border-radius:10px;margin-top:8px}
+.big{display:block;width:100%;background:#fff;border:2px solid var(--ln);border-radius:14px;padding:14px;margin-top:10px;font-size:20px;font-weight:600}
+.txt{width:100%;height:52px;border:2px solid var(--ln);border-radius:12px;padding:0 14px;background:#fff;font-size:17px}
+.go{background:var(--g);color:#fff;border-radius:12px;padding:0 18px;font-weight:700;min-height:52px}
+.day{display:flex;gap:8px;margin-bottom:10px}
+.day button{flex:1;background:#fff;border:2px solid var(--ln);border-radius:12px;font-weight:600;line-height:1.25;padding:6px}
+.day small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.day .on{background:var(--gl);border-color:var(--g);color:var(--gd)}
+.stick{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.chips button{flex:none;background:#fff;border:1px solid var(--ln);border-radius:22px;padding:0 14px;font-size:15px}
+.chips .on{background:var(--g);color:#fff;border-color:var(--g)}
+h2{font-size:17px;color:var(--gd);margin:16px 2px 6px}
+.r{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--ln);border-radius:12px;padding:8px 12px;margin-bottom:6px}
+.r label{flex:1;font-weight:600;min-width:0;overflow-wrap:anywhere}
+.r input{width:92px;height:48px;border:2px solid var(--ln);border-radius:10px;text-align:center;font-size:20px;font-weight:700;background:#fff}
+.r.on{background:var(--gl);border-color:var(--g)}
+.r.on input{border-color:var(--g)}
+.r.bad{border-color:var(--red)}.r.bad input{border-color:var(--red);color:var(--red)}
+.r.x label{text-decoration:line-through;color:var(--mut)}
+.r .s{color:var(--gd);font-weight:600;padding:0 8px;min-width:44px}
+.r .d{color:var(--red)}
+.add{width:100%;border:2px dashed var(--o);border-radius:12px;font-weight:600;margin-top:10px;min-height:52px}
+.none{text-align:center;color:var(--mut);padding:30px 0}
+.bar{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--ln);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:9}
+.bar button{display:block;max-width:612px;margin:auto;width:100%;font-size:19px}
+.go:disabled{background:#b9c6be}
+dialog{border:0;border-radius:18px;padding:18px;width:min(94vw,520px);max-height:88vh;margin:auto;color:var(--ink)}
+dialog::backdrop{background:#0b2016aa}
+dialog h2{margin:0 0 6px;font-size:20px}
+dialog ul{list-style:none;padding:0;max-height:46vh;overflow:auto;margin:10px 0;border-block:1px solid var(--ln)}
+dialog li{display:flex;justify-content:space-between;gap:12px;padding:7px 2px;border-bottom:1px solid var(--ln)}
+dialog li:last-child{border:0}
+.two{display:flex;gap:8px;margin-top:12px}.two button{flex:1;border-radius:12px;min-height:52px;font-weight:700}
+.no{background:#edf1ee}
+.warn{background:#fff3cd;color:#6b4e00;border-radius:10px;padding:8px 10px;font-weight:600;margin-top:8px}
+.ok{text-align:center}.ok b{display:block;font-size:54px;line-height:1.2}
+#toast{position:fixed;inset:auto 14px 96px;background:#22302a;color:#fff;border-radius:12px;padding:12px 16px;text-align:center;z-index:20;max-width:480px;margin:auto}
+</style>
+</head>
+<body>
+<header><img src="../jard/icon-192.png" alt="شعار قرمشيات أم يزن"><div><h1>إنتاج المعمل</h1><p id="who">قرمشيات أم يزن</p></div><button id="mineB" hidden>إدخالاتي</button></header>
+<div class="by">فكرة وإعداد وتصميم رابح هوساوي المدير التنفيذي ومراقب الأداء</div>
+<div class="test" id="test" hidden>🧪 وضع التجربة: الأرقام ما تنحسب في الإنتاج الفعلي</div>
+<main id="app"><p class="none">جاري فتح الأصناف…</p></main>
+<div class="bar" id="bar" hidden><button class="go" id="sendB"></button></div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+const API='https://script.google.com/macros/s/AKfycbxoYhoUiPy_sO1uaC5HuC8JbLyyPT0L-cJxH05rr9RrsJVIpB-cGyAT_Rhwy7J7bNxz/exec',K='um_entaj_';
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const get=(k,d)=>{try{const v=localStorage.getItem(K+k);return v?JSON.parse(v):d}catch(e){return d}};
+const put=(k,v)=>{try{v==null?localStorage.removeItem(K+k):localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}};
+const ymd=b=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Riyadh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(Date.now()-b*864e5));
+const nice=d=>new Date(d+'T12:00:00Z').toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
+const dig=s=>String(s).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/\s/g,'');
+const okq=s=>/^\d{1,4}$/.test(s)&&+s>0;
+const norm=s=>s.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ً-ْـ]/g,'').replace(/\s+/g,' ').trim();
+const ORD=['القمردين','الفشار','الكربو','الدقة','قراقيش','منفوش','البوبو','مارشملو','جلي','مخلل','الصوص','حلويات','مشكلة','اخري'];
+const NM={القمردين:'قمر الدين والفواكه',الفشار:'الفشار',الكربو:'الكربو',البوبو:'البوبو',مشكلة:'مشكّلة',اخري:'أصناف أخرى'};
+let I=null,by=get('by',''),D=get('draft',{day:'',q:{},x:[]}),cat='',find='',busy=false,opened=Date.now();
+const save=()=>put('draft',D);
+async function api(fn,arg){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);let j;
+  try{j=await(await fetch(API,{method:'POST',body:JSON.stringify({sys:'prod',fn,arg}),signal:c.signal})).json()}
+  catch(e){const x=Error('ما فيه اتصال بالإنترنت');x.net=1;throw x}finally{clearTimeout(t)}
+  if(!j.ok)throw Error(j.error);return j.data}
+let tt;function toast(m){const e=$('toast');e.textContent=m;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,3500)}
+function dlg(h){const d=$('dlg');d.innerHTML=h;if(!d.open)d.showModal()}
+const shut=()=>$('dlg').close();
+function fixDay(){const t=ymd(0),y=ymd(1),has=Object.keys(D.q).length||D.x.length;
+  if(D.day!==t&&D.day!==y||D.day===y&&!has)D.day=t;save()}
+async function load(){
+  try{I=await api('getInit');put('init',I)}catch(e){I=get('init',null);if(!I){$('app').innerHTML='<p class="none">'+esc(e.message)+'</p><button class="big" onclick="load()">🔄 حاول مرة ثانية</button>';return}}
+  const ids=new Set(I.items.map(x=>x[0]));let gone=0;for(const c in D.q)if(!ids.has(c)){delete D.q[c];gone++}
+  if(gone)toast('انشال من القائمة '+gone+' صنف كنت كاتب له كمية');
+  I.items.sort((a,b)=>(ORD.indexOf(a[2])+99)%99-(ORD.indexOf(b[2])+99)%99||a[1].localeCompare(b[1],'ar'));
+  $('test').hidden=!I.test;opened=Date.now();fixDay();draw();flush()}
+function draw(){by?form():names()}
+function names(){$('mineB').hidden=true;$('bar').hidden=true;$('who').textContent='قرمشيات أم يزن';
+  $('app').innerHTML='<h2>مين اللي يسجّل؟</h2>'+I.names.map(n=>'<button class="big" data-n="'+esc(n)+'">'+esc(n)+'</button>').join('')+
+  '<h2>اسمك مو موجود؟</h2><div class="two"><input class="txt" id="nn" maxlength="40" placeholder="اكتب اسمك" aria-label="اسمك"><button class="go" id="nb" style="flex:none">دخول</button></div>';
+  const set=n=>{n=n.replace(/\s+/g,' ').trim();if(n.length<2)return toast('اكتب اسمك أول');by=n;put('by',by);draw();scrollTo(0,0)};
+  document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>set(b.dataset.n));$('nb').onclick=()=>set($('nn').value)}
+function form(){
+  $('mineB').hidden=false;$('bar').hidden=false;$('who').innerHTML='المسجّل: <b>'+esc(by)+'</b>';
+  const cats=[...new Set(I.items.map(x=>x[2]))],P=get('pending',null);
+  $('app').innerHTML=(P?'<div class="pend">⚠️ إنتاج '+esc(nice(P.day))+' ('+(P.lines.length+P.extra.length)+' صنف) لسه ما وصل. لا تكتبه مرة ثانية.<button id="re">أرسله الحين</button></div>':'')+
+  '<div class="day">'+[0,1].map(b=>'<button data-d="'+ymd(b)+'" class="'+(D.day===ymd(b)?'on':'')+'">'+(b?'إنتاج أمس':'إنتاج اليوم')+'<small>'+nice(ymd(b))+'</small></button>').join('')+'</div>'+
+  '<p>اكتب الكمية <b>بالحبة</b> قدام اللي أنتجته بس، والباقي اتركه فاضي.</p>'+
+  '<div class="stick"><input class="txt" id="f" type="search" placeholder="🔍 ابحث باسم الصنف" aria-label="بحث" value="'+esc(find)+'"><div class="chips"><button data-c="">الكل</button><button data-c="*">✅ المكتوب</button>'+cats.map(c=>'<button data-c="'+esc(c)+'">'+esc(NM[c]||c)+'</button>').join('')+'</div></div><div id="list"></div><button class="add" id="add">➕ صنف مو موجود في القائمة</button><button class="big" id="clr" style="font-size:16px;color:var(--red)">مسح كل الكميات</button><button class="big" id="chg" style="font-size:16px">تغيير الاسم</button>';
+  if(P)$('re').onclick=()=>flush(1);
+  document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{D.day=b.dataset.d;save();form()});
+  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cat=b.dataset.c;find='';$('f').value='';list();const y=$('list').getBoundingClientRect().top+scrollY-130;if(scrollY>y)scrollTo(0,y)});
+  $('f').oninput=e=>{find=e.target.value;cat='';list()};
+  $('add').onclick=extra;$('chg').onclick=()=>{by='';put('by',null);names();scrollTo(0,0)};
+  $('clr').onclick=()=>{if(!count())return toast('ما فيه كميات مكتوبة');dlg('<h2>تمسح كل الكميات المكتوبة؟</h2><p>اللي أرسلته قبل ما يتأثر.</p><div class="two"><button class="no" onclick="shut()">لا، خلها</button><button class="go" id="y" style="background:var(--red)">نعم، امسح</button></div>');$('y').onclick=()=>{D.q={};D.x=[];save();shut();form()}};
+  list()}
+const count=()=>Object.keys(D.q).length+D.x.length;
+function list(){
+  document.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c===cat&&!find));
+  const w=norm(find).split(' ').filter(Boolean);
+  const L=I.items.filter(x=>w.length?w.every(k=>norm(x[1]).includes(k)):cat==='*'?D.q[x[0]]:!cat||x[2]===cat);
+  let h='',g='';for(const x of L){if(x[2]!==g){g=x[2];h+='<h2>'+esc(NM[g]||g)+'</h2>'}
+    const q=D.q[x[0]]||'';h+='<div class="r'+(q?okq(q)?' on':' bad':'')+'"><label for="q'+x[0]+'">'+esc(x[1])+'</label><input id="q'+x[0]+'" data-q="'+x[0]+'" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="حبة" value="'+esc(q)+'"></div>'}
+  if(D.x.length&&!w.length&&(!cat||cat==='*'))h+='<h2>مو في القائمة</h2>'+D.x.map((x,i)=>'<div class="r on"><label>'+esc(x[0])+'</label><b>'+x[1]+' حبة</b><button class="s d" data-x="'+i+'">حذف</button></div>').join('');
+  $('list').innerHTML=h||'<p class="none">'+(cat==='*'?'ما كتبت أي كمية لسه':'ما لقينا هذا الاسم. جرّب كلمة ثانية، أو أضفه من الزر تحت.')+'</p>';
+  document.querySelectorAll('[data-q]').forEach(e=>{e.oninput=()=>{const v=dig(e.value).replace(/^0+(?=\d)/,''),c=e.dataset.q;v===''||v==='0'?delete D.q[c]:D.q[c]=v;save();const r=e.parentNode;r.className='r'+(D.q[c]?okq(v)?' on':' bad':'');bar()};e.onkeydown=k=>{if(k.key==='Enter')e.blur()}});
+  document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{D.x.splice(+b.dataset.x,1);save();list()});bar()}
+function bar(){const n=count();$('sendB').disabled=!n;$('sendB').textContent=n?'مراجعة وإرسال ('+n+' صنف)':'اكتب كمية صنف واحد على الأقل'}
+function extra(){dlg('<h2>صنف مو موجود في القائمة</h2><p>تأكد بالبحث أول. الإدارة تراجع الاسم بعدين.</p><input class="txt" id="xn" maxlength="70" placeholder="اسم الصنف" aria-label="اسم الصنف" style="margin:10px 0"><input class="txt" id="xq" inputmode="numeric" placeholder="الكمية بالحبة" aria-label="الكمية بالحبة"><div class="two"><button class="no" onclick="shut()">رجوع</button><button class="go" id="y">إضافة</button></div>');if(find)$('xn').value=find;
+  $('y').onclick=()=>{const n=$('xn').value.trim(),q=dig($('xq').value);if(n.length<2)return toast('اكتب اسم الصنف');if(!okq(q))return toast('الكمية من 1 إلى 9999');
+    const s=I.items.find(x=>norm(x[1])===norm(n));if(s){D.q[s[0]]=String(Math.min(9999,(+D.q[s[0]]||0)+ +q));toast('الصنف موجود في القائمة، وانكتبت كميته هناك')}else D.x.push([n,+q]);
+    find='';$('f').value='';cat='*';save();shut();list()}}
+$('sendB').onclick=()=>{
+  if(get('pending',null))return toast('فيه إنتاج لسه ما وصل. أرسله أول من الزر الأحمر فوق');
+  const bad=Object.keys(D.q).filter(c=>!okq(D.q[c]));
+  if(bad.length){cat='*';find='';$('f').value='';list();return toast('صحّح الكميات الحمراء: رقم صحيح من 1 إلى 9999')}
+  const L=I.items.filter(x=>D.q[x[0]]).map(x=>[x[1],+D.q[x[0]]]).concat(D.x),big=L.filter(x=>x[1]>=1000).length;
+  dlg('<h2>راجع قبل الإرسال</h2><p>إنتاج <b>'+nice(D.day)+'</b> · المسجّل <b>'+esc(by)+'</b></p>'+(big?'<p class="warn">فيه '+big+' صنف كميته 1000 أو أكثر. تأكد منها.</p>':'')+'<ul>'+L.map(x=>'<li><span>'+esc(x[0])+'</span><b>'+x[1]+' حبة</b></li>').join('')+'</ul><p>المجموع: <b>'+L.length+' صنف · '+L.reduce((a,x)=>a+x[1],0)+' حبة</b></p><div class="two"><button class="no" onclick="shut()">رجوع أعدّل</button><button class="go" id="y">✅ إرسال</button></div>');
+  $('y').onclick=()=>{if(get('pending',null))return;const r=crypto.getRandomValues(new Uint32Array(3));
+    put('pending',{rid:[...r].map(n=>n.toString(36)).join('').padEnd(12,'0'),by,day:D.day,lines:Object.entries(D.q).map(([c,q])=>[c,+q]),extra:D.x});
+    D={day:ymd(0),q:{},x:[]};save();cat='';find='';flush(1)}};
+async function flush(show){
+  const P=get('pending',null);if(!P||busy)return;busy=true;let re=show;if(show)dlg('<p class="ok"><b>⏳</b>جاري الإرسال… لا تقفل الصفحة</p>');
+  try{const r=await api('send',P);put('pending',null);re=1;
+    dlg('<div class="ok"><b>✅</b><h2>وصل الإنتاج، يعطيك العافية</h2><p>'+r.n+' صنف · '+r.total+' حبة<br>'+nice(P.day)+'</p><div class="two"><button class="go" onclick="shut()">تمام</button></div></div>')}
+  catch(e){if(e.net){if(show)dlg('<div class="ok"><b>📶</b><h2>النت مقطوع</h2><p>إنتاجك محفوظ في الجوال وما راح يضيع. بنرسله لحاله أول ما يرجع النت والصفحة مفتوحة.</p><div class="two"><button class="go" onclick="shut()">تمام</button></div></div>')}
+    else{re=1;const n=P.lines.length+P.extra.length;if(!count()){D={day:P.day,q:Object.fromEntries(P.lines.map(([c,q])=>[c,String(q)])),x:P.extra};put('pending',null);fixDay()}
+      dlg('<h2>ما انرسل</h2><p class="warn">'+esc(e.message)+'</p><p>كمياتك ('+n+' صنف) لسه موجودة.</p><div class="two"><button class="go" onclick="shut()">رجوع</button></div>')}}
+  busy=false;if(re&&by&&I)form()}
+$('mineB').onclick=async()=>{dlg('<p class="ok">جاري التحميل…</p>');
+  try{const L=await api('list',{by});let h='<h2>إدخالاتي: اليوم وأمس</h2>',g='';
+    for(const x of L){if(x.day!==g){g=x.day;h+='<h2 style="font-size:16px;margin-top:12px">'+nice(g)+'</h2>'}
+      h+='<div class="r'+(x.x?' x':'')+'"><label>'+esc(x.name)+'<br><span style="font-weight:400">'+x.qty+' حبة'+(x.x?' (ملغي)':'')+'</span></label>'+(x.x?'':'<button class="s" data-e="'+x.id+'">تعديل</button>')+'</div>'}
+    dlg(h+(L.length?'':'<p class="none">ما أرسلت شي اليوم ولا أمس.</p>')+'<div class="two"><button class="no" onclick="shut()">إغلاق</button></div>');
+    document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>edit(L.find(x=>x.id==b.dataset.e)))}
+  catch(e){dlg('<h2>ما قدرنا نفتحها</h2><p>'+esc(e.message)+'</p><div class="two"><button class="no" onclick="shut()">إغلاق</button></div>')}};
+function edit(x){dlg('<h2>'+esc(x.name)+'</h2><p>المكتوب الحين: '+x.qty+' حبة</p><input class="txt" id="eq" inputmode="numeric" placeholder="الكمية الصحيحة" aria-label="الكمية الصحيحة" style="margin-top:8px"><div class="two"><button class="go" id="y">حفظ الكمية</button><button class="no" id="z" style="color:var(--red)">إلغاء السطر كله</button></div><div class="two"><button class="no" onclick="shut()">رجوع</button></div>');
+  let on=0;const go=async q=>{if(on)return;on=1;try{await api('edit',{id:x.id,by,qty:q});toast(q?'تعدّلت ✅':'انلغى السطر ✅');$('mineB').onclick()}catch(e){toast(e.message);on=0}};
+  $('y').onclick=()=>{const q=dig($('eq').value);okq(q)?go(+q):toast('الكمية من 1 إلى 9999')};
+  $('z').onclick=()=>{if($('z').dataset.a)go(0);else{$('z').dataset.a=1;$('z').textContent='متأكد؟ اضغط مرة ثانية'}}}
+addEventListener('online',()=>flush());setInterval(()=>flush(),60000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;D=get('draft',D);if(Date.now()-opened>18e5||D.day!==ymd(0))load();else if(I){draw();flush()}});
+load();
+</script>
+</body>
+</html>
