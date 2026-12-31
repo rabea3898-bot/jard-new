@@ -148,16 +148,20 @@ $('sendB').onclick=()=>{
   const L=I.items.filter(x=>D.q[x[0]]).map(x=>[x[1],+D.q[x[0]]]).concat(D.x),big=L.filter(x=>x[1]>=1000).length;
   dlg('<h2>راجع قبل الإرسال</h2><p>إنتاج <b>'+nice(D.day)+'</b> · المسجّل <b>'+esc(by)+'</b></p>'+(big?'<p class="warn">فيه '+big+' صنف كميته 1000 أو أكثر. تأكد منها.</p>':'')+'<ul>'+L.map(x=>'<li><span>'+esc(x[0])+'</span><b>'+x[1]+' حبة</b></li>').join('')+'</ul><p>المجموع: <b>'+L.length+' صنف · '+L.reduce((a,x)=>a+x[1],0)+' حبة</b></p><div class="two"><button class="no" onclick="shut()">رجوع أعدّل</button><button class="go" id="y">✅ إرسال</button></div>');
   $('y').onclick=()=>{if(get('pending',null))return;const r=crypto.getRandomValues(new Uint32Array(3));
-    put('pending',{rid:[...r].map(n=>n.toString(36)).join('').padEnd(12,'0'),by,day:D.day,lines:Object.entries(D.q).map(([c,q])=>[c,+q]),extra:D.x});
+    put('pending',{v:2,rid:[...r].map(n=>n.toString(36)).join('').padEnd(12,'0'),by,day:D.day,lines:Object.entries(D.q).map(([c,q])=>[c,+q]),extra:D.x});
     D={day:ymd(0),q:{},x:[]};save();cat='';find='';flush(1)}};
 async function flush(show){
   const P=get('pending',null);if(!P||busy)return;busy=true;let re=show;if(show)dlg('<p class="ok"><b>⏳</b>جاري الإرسال… لا تقفل الصفحة</p>');
-  try{const r=await api('send',P);put('pending',null);re=1;
+  try{const r=await api('send',P.v?P:{...P,v:2});if(r.dupes){busy=false;return same(P,r.dupes)}put('pending',null);re=1;
     dlg('<div class="ok"><b>✅</b><h2>وصل الإنتاج، يعطيك العافية</h2><p>'+r.n+' صنف · '+r.total+' حبة<br>'+nice(P.day)+'</p><div class="two"><button class="go" onclick="shut()">تمام</button></div></div>')}
   catch(e){if(e.net){if(show)dlg('<div class="ok"><b>📶</b><h2>النت مقطوع</h2><p>إنتاجك محفوظ في الجوال وما راح يضيع. بنرسله لحاله أول ما يرجع النت والصفحة مفتوحة.</p><div class="two"><button class="go" onclick="shut()">تمام</button></div></div>')}
     else{re=1;const n=P.lines.length+P.extra.length;if(!count()){D={day:P.day,q:Object.fromEntries(P.lines.map(([c,q])=>[c,String(q)])),x:P.extra};put('pending',null);fixDay()}
       dlg('<h2>ما انرسل</h2><p class="warn">'+esc(e.message)+'</p><p>كمياتك ('+n+' صنف) لسه موجودة.</p><div class="two"><button class="go" onclick="shut()">رجوع</button></div>')}}
   busy=false;if(re&&by&&I)form()}
+function same(P,L){const A={};if(by&&I)form();dlg('<h2>⚠️ مسجّلة من قبل</h2><p>هذي الأصناف مسجّلة في إنتاج '+nice(P.day)+'. ما انرسل شي لسه. اختاري لكل صنف:</p><div style="max-height:52vh;overflow:auto;margin-top:8px">'+L.map((x,i)=>'<div class="r" style="display:block"><b>'+esc(x.name)+'</b>'+x.was.map(w=>'<br>المسجّل: '+w[1]+' حبة · '+esc(w[0])+' · '+esc(w[2])).join('')+'<br>كتبتي الحين: <b>'+x.qty+' حبة</b><div class="two" style="margin-top:6px"><button class="no" data-w="'+i+'" data-v="0">🗑️ مكررة، احذفها</button><button class="no" data-w="'+i+'" data-v="1">➕ كمية جديدة</button></div></div>').join('')+'</div><div class="two"><button class="go" id="y" disabled>اختاري لكل الأصناف</button></div>');
+  document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{A[b.dataset.w]=b.dataset.v;document.querySelectorAll('[data-w="'+b.dataset.w+'"]').forEach(z=>{const on=z===b;z.style.background=on?(z.dataset.v==='1'?'#1e7b4f':'#b83227'):'';z.style.color=on?'#fff':''});const left=L.length-Object.keys(A).length;$('y').disabled=left>0;$('y').textContent=left?'باقي '+left+' صنف':'✅ متابعة'});
+  $('y').onclick=()=>{const del=L.filter((x,i)=>A[i]==='0').map(x=>x.k),n={...P,v:2,again:[...(P.again||[]),...L.filter((x,i)=>A[i]==='1').map(x=>x.k)],lines:P.lines.filter(l=>!del.includes(l[0])),extra:P.extra.filter(l=>!del.includes(l[0]))};
+    if(n.lines.length+n.extra.length){put('pending',n);flush(1)}else{put('pending',null);form();dlg('<div class="ok"><b>👍</b><h2>ما انضاف شي</h2><p>كلها كانت مكررة، والمسجّل من قبل باقي مثل ما هو.</p><div class="two"><button class="go" onclick="shut()">تمام</button></div></div>')}}}
 $('mineB').onclick=async()=>{dlg('<p class="ok">جاري التحميل…</p>');
   try{const L=await api('list',{by});let h='<h2>إدخالاتي: اليوم وأمس</h2>',g='';
     for(const x of L){if(x.day!==g){g=x.day;h+='<h2 style="font-size:16px;margin-top:12px">'+nice(g)+'</h2>'}
